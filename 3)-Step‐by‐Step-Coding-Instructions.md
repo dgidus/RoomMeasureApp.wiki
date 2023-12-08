@@ -442,7 +442,7 @@ let alertStart = UIAlertController(title: "", message: "Lift phone to desired he
 And your ViewController.swift file's **startMeasurement** function should look similar to:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/7bc7326f-1534-4c23-91c9-22bf10a999f6)
   
-# Step 6: The Final Build
+# Step 6: The Completed RoomMeasure Demo App
 
 Run and build your app to your iPhone device and start collecting measurements! Your app should now look similar to:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f7e69406-72f8-4566-b2e3-991d1ee90e97)
