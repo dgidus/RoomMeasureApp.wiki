@@ -1,10 +1,10 @@
 This tutorial explores features of the iOS Core Motion framework through a simple demonstration app.  
    
 The Core Motion framework is a set of tools provided by Apple that allows developers to access the motion-related data found on various hardware sensors in an iOS device. This includes data such as:  
-•	Acceleration from the Accelerometer
-•	Relative rotation and angular velocity from the Gyroscope
-•	Altitude and pressure from the Altimeter
-•	Pedometer data abstracted from a combination of sensors
+•	Acceleration from the Accelerometer  
+•	Relative rotation and angular velocity from the Gyroscope  
+•	Altitude and pressure from the Altimeter  
+•	Pedometer data abstracted from a combination of sensors  
   
 It’s possible to get both “raw” sensor data (data exactly as it’s registered by a hardware sensor, and “abstracted” sensor data (data filtered and cleaned by some process Apple has created). For example, the accelerometer provides raw acceleration data which includes acceleration due to gravity. Since most use-cases require just the acceleration due to the user moving their phone, there is a cleaned version where – by some process or algorithm hidden from a developer using Core Motion – gravity has been filtered out. Utilizing motion data is no longer a gimmick reserved for apps that allow a user to tip and pour a virtual beer. Today, motion data enables state-of-the-art games, allows anyone to learn more about their physical health, and streamlines user experience. 
    
