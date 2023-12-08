@@ -190,7 +190,21 @@ The line ```print(self.endingHeightDistance)``` can be used to observe the activ
   
 Now, in the **stopMeasurement** action function, complete the other switch cases using the following code
 ```
-case 1:
+switch dimSegment.selectedSegmentIndex {
+        case 0:
+            pedometer.stopUpdates()
+            
+            var endingLengthDistance: Double
+            if self.distanceUnitsString == "Meters" {
+                endingLengthDistance = round(100 * self.endingLengthDistance) / 100
+            } else {
+                endingLengthDistance = round(100 * self.endingLengthDistance * 3.28084) / 100
+            }
+           
+            self.lengthOutputLabel.text = String(endingLengthDistance) + " " + self.distanceUnitsString.lowercased()
+            self.lengthCubeLabel.text = String(endingLengthDistance)
+            
+        case 1:
             pedometer.stopUpdates()
             
             var endingWidthDistance: Double
@@ -213,9 +227,49 @@ case 1:
             }
             self.heightOutputLabel.text = String(endingHeight) + " " + self.distanceUnitsString.lowercased()
             self.heightCubeLabel.text = String(endingHeight)
+            
+        default:
+            break
+        }
 ```
 Similar to **pedometer.stopUpdates**, we again need to call **altimeter.stopRelativeAltitudeUpdates** so that our class variable **self.endingHeightDistance** has the most recent relative altitude reported. Relative altitude is also given in meters by default and is rounded to reduce the messiness of the output:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/bcafbc93-809c-4de9-b2a8-cdbe1e7047ed)
+
+Now, build and run the app again. You should find the open looks similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/8e6bcc5c-d03b-4923-a0e2-0b7072a74bd8)
+  
+We're now able to measure both length and width of a room using the pedometer data and display them as distinct measurements:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/09663335-6b86-4c5c-bce2-b20651bd1765)
+  
+To measure a room's height, select the "Height" segment. Place your iPhone device flat on the floor and press Start. Raise your iPhone device to the ceiling of you room (perhaps stand on a stable chair) and hold it flat against the ceiling for a couple seconds. Press Stop with the phone still raised to the ceiling. We are now able to collect all three dimensions and effectively allow the user to calculate the surface area of the floor or walls or simply collect the raw distances to be used however they need:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f84ed8f6-741c-4b05-ba93-da1222645e96)
   
 # Step 4: Changing Displayed Units
-Although we could test the app again in its current form, we're are instead going to improve some of its functionality first.
+Now we'll improve the functionality of the app before calling this demo complete. We will add a second screen which will allow us to change the units of the measurements from meters to feet.
+  
+Go ahead and add a new "View Controller" UI object to your storyboard, as well as a "Navigation Controller" object.
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/c7170bff-f0f2-4394-84c7-a6552e54ad2e)
+  
+Delete the "Root View Controller" that is currently attached to the Navigation Controller. Click and drag the "Storyboard Entry Point" away from its current ViewController (where all our work is currently located) and attach it to the Navigation Controller:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/5069da98-1b3b-418f-bda5-bdf24bf27cb4)
+  
+Now CTRL-click and drag from the Navigation Controller to the ViewController with all our current work and apply the relationship segue "root view controller". This keeps the ViewController as the starting point of the app while allowing us to introduce navigation to other screens:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/ca0a13ba-99dc-4665-9558-69b5b8147ee2)
+  
+Your storyboard should now look similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0dbf1a18-60be-4aa6-8c7e-3c7d94e208cb)
+  
+Introduce a "Bar Button Item" UI component and drag it to the upper-right corner of the ViewController to introduce a Navigation Controller bar button. This will be used to navigate to the screen where we will change the units:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/dfdbfe00-86d3-40f8-8ca3-b1cf191ae36b)
+
+Change the displayed text of the bar button item via the attribute panel to "Change Units". CTRL-click and drag from the bar button to the empty spare View Controller we created earlier to introduce a "Show" segue. Make sure to fill in a unique identifier in the attributes panel like "changeUnitsSegue". This will be used later when we introduce a delegate:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/78b5403f-4638-4914-bf0c-fcdbf3ba5845)
+  
+After the segue has been attached, a navigation bar button will be added to the once empty spare View Controller called "< Back". Go ahead and add ANOTHER navigation bar item to the upper-right corner of the empty View Controller and change its displayed text to "Save". This will be used to save the selected units and return us to the main measurement screen:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/25d37efa-ffb3-4688-9350-4f0419e58b99)
+  
+Introduce two labels to the empty View Controller and change their displayed text to "Choose Units" and "Meters" respectively. Embed them in a horizontal stack view:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/7a893505-6e43-4535-8d75-a574645b88e1)
+  
+Next, introduce a picker UI object. Again, be sure to add constraints
+
