@@ -27,4 +27,6 @@ There is a helpful cube UI element with proximal labels that give visual feedbac
   
 The user can also access a “Choose Units” screen where the units can be switched from meters to feet:  
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/8a61e6d8-8067-4f0f-9834-2befd031be04)    
+    
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/3ace0aeb-c78e-4993-8268-bca64bca1dea)
   
