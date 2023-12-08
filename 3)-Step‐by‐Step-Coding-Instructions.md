@@ -62,3 +62,5 @@ if let distanceData = pedometerData?.distance?.doubleValue {
     self.endingLengthDistance = distanceData
 }
 ```
+This conditional statement unwraps the optional "distance" property from the object 'pedometerData". Other properties can be accessed like the number of steps taken since updates began, but we only require the "distance" property for our purposes. The class variable "endingLengthDistance" is continuously updated with this distance data. *Note*, this distance is given in "meters" by default:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/6a933725-2000-4681-8d52-247a9dd9483c)
