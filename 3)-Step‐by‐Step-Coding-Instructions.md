@@ -136,7 +136,7 @@ Add outlets for the 3 output labels AND the Segment Control UI object to the Vie
 Now switch to the ViewController.swift file in the file navigator pane and add two additional class variables to join the existing **endingLengthDistance** variable. Declare them as a Double and set their initial values to 0.0. These will be used to store the distances collected for room length, width, and height:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/23ba088a-267d-45fb-bd4f-b8df2906394b)
   
-Find the **startMeasurement** action function and create a switch statement with 3 cases for each of the 3 distances we're measuring. You can insert the following code to accomplish this:
+Find the **startMeasurement** action function and create a switch statement with 3 cases for each of the 3 distances we're measuring. The switch statement checks the value of **dimSegment.selectedSegmentIndex**. This value represents the currently selected segment, either 0, 1, or 2. This will allow us to use the same Start and Stop buttons for each type of measurement. You can insert the following code to accomplish this:
 ```
 switch dimSegment.selectedSegmentIndex {
         case 0:
@@ -169,5 +169,6 @@ switch dimSegment.selectedSegmentIndex {
         }
     }
 ```
+The code for measuring "Width" is essentially duplicated from the code that measures "Length":
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9a8843b6-ca8c-419c-936b-d768eabadd80)
-
+  
