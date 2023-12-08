@@ -1,3 +1,4 @@
+# Introduction
 This tutorial explores features of the iOS Core Motion framework through a simple demonstration app.  
    
 The Core Motion framework is a set of tools provided by Apple that allows developers to access the motion-related data found on various hardware sensors in an iOS device. This includes data such as: 
@@ -12,7 +13,8 @@ It’s possible to get both “raw” sensor data (data exactly as it’s regist
 The demonstration app utilizing Core Motion in this tutorial will be referred to as the “RoomMeasure” app. The RoomMeasure app utilizes the accelerometer and altimeter on an iPhone to calculate horizontal and vertical distances. More specifically, the RoomMeasure app allows a user to walk the perimeter of a room in their home to measure the room’s length and width. Further, the height of the walls in the room can be measured by having the user lift their phone from the floor to the ceiling.   
   
 The ideal use-case for such an app is for someone who needs room measurements for things like the amount of paint needed for a wall or the amount of carpet needed to cover the floor. Those looking to renovate or those who have recently moved in or out of their home will find this app useful. An iPhone is more common than a tape measurer!  
-
+  
+# How to Use the App
 A user opening RoomMeasure is presented with the main measurement screen. The segment UI object allows the user to switch between measuring a room’s length, width, and height:  
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/16cd752e-4a08-45be-87bc-fb31cf0ae157)
     
