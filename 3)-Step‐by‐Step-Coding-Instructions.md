@@ -74,5 +74,70 @@ self.lengthOutputLabel.text = String(endingDistance) + " meters"
 ```
 **self.pedometer.stopUpdates()** does exactly as it says and haults the reporting of walking data. This is called so that the most recent value before Stop was pressed is stored within **self.endingLengthDistance**:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/e4baa51e-e71d-402b-8620-9a893c788ad1)
+
+# Performing the First Test
+It's now time to build the app and test the pedometer!. The simulator included with Xcode is not able to report motion data. Be sure to follow these next steps carefully to ensure you are able to deploy to a physical iPhone device.  
   
-It's now time to build the app and test the pedometer! The simulator included with Xcode is not able to report motion data. Thus, be sure to change the target build location to an iPhone connected to your iMac device.
+  
+Change the target build location to an iPhone connected to your iMac device:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/dd119382-743c-4816-9df1-39ce9b7f1782)
+
+Sign into Xcode with an valid Apple ID and select the Apple ID account as the "Team" under "Signing & Capabilities" in the project settings:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/97e9d5f5-49cc-4ecb-af97-d871da40170d)
+  
+Attempting to build the app now will result in an error similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/d1ada201-c48a-40af-9337-f77472151391)
+  
+Thankfully Apple has a safeguard in place to prevent applications from collecting certain sensor data without consent. In order to give the app consent to use motion-related data, two additional steps are required.
+
+**1)** Navigate to the Info.plist file within the file navigator panel:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0d42a776-6d35-4189-b021-8b6ebcbb08c0)
+  
+Add a new key and value pair. The key name is "NSMotionUsageDescription":
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/98d92174-383d-4687-a074-602cb0135350)
+   
+The value is a string whose contents can be determined by the developer. For our app, copy and paste the following string for the value, "This app needs to be able to access your motion use":
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/4ea9cf1e-847b-4843-87a8-73088c43d672)
+  
+**2)** On your iPhone device, navigate to "VPN and Device Management" under General settings:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/4718d7f2-e178-4a8c-81bf-ca5ddce94dec)
+  
+Click on the cell titled "Developer App":
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/71d940c8-187e-4acb-9636-b1fdd045b98e)
+  
+Make sure the "RoomMeasure" app is verified. If it's not, click "Verify" to add it as a verified app. **Without these steps, neither the pedometer data can be accessed nor will the app launch.**
+
+Now, build the app to your device and it will automatically launch once installed. On the very first launch, there will be an alert similar to the following where you will give consent to the use of your motion data:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/005fa08f-a0e8-4d79-99df-efcc5b8defa5)
+  
+Your app should now look similar to the following:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/32129cf0-53b1-4cb3-9e95-532460f30456)
+
+You can now test the app! Begin by pressing Start, placing your iPhone device in your pocket, and walking the length of a room in your home. Once you've reached the end of the room, retrieve your iPhone from your pocket and press Stop to display the distance traveled:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/cc6a0f08-4dd6-4ec1-8d9a-2957cb40443d)
+
+With some fairly simple code we were able to utilize the pedometer data. This prevents us from having to create our own algorithms or processes for converting sensor data into discrete steps. Now, let's improve the app by allowing the user to discern between and collect a length distance, a width distance, and a height distance.
+
+# Step 3: Using CMAltimeter and Improving the App
+
+We'll begin by reworking our current UI. Introduce a Segmented Control UI object to the View. Increase the number of Segments in the attribute panel to 3 and label segments 0, 1, and 2 "Length", "Width", and "Height" respectively:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f9a24fe0-cfcf-4b08-a2bf-4ef99f91787e)
+  
+Delete the existing label and introduce 6 new labels to the View. 3 of these will be used to display the collected measurements. Go ahead and rename them  "lengthOutputLabel", "widthOutputLabel", and "heightOutputLabel" and remove the default text displayed. The other 3 labels will be used to identify which measurement we just collected. Go ahead and change their default text displayed to "Length:", "Width:", and "Height". Embed the 3 output labels in a vertical stack view, embed the 3 measurement labels in another vertical stack view, and combine both vertical stack views into a horizontal stack view:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/75707c57-c52a-446c-95cd-14674bb77f87)
+  
+Remember to add constraints as necessary to resolve errors and ensure UI components display properly:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/d8d37c44-bfe2-451d-96a1-de4325f85642)
+
+Add outlets for the 3 output labels AND the Segment Control UI object to the ViewController.swift file:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/4611b6e3-59ae-431c-8358-8635ac082c6b)
+  
+Now switch to the ViewController.swift file in the file navigator pane and add two additional class variables to join the existing **endingLengthDistance** variable. Declare them as a Double and set their initial values to 0.0. These will be used to store the distances collected for room length, width, and height:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/23ba088a-267d-45fb-bd4f-b8df2906394b)
+  
+Find the **startMeasurement** action function and create a switch statement with 3 cases for each of the 3 distances we're measuring. You can insert the following code to accomplish this:
+```
+
+```
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9a8843b6-ca8c-419c-936b-d768eabadd80)
+
