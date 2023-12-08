@@ -56,7 +56,7 @@ pedometer.startUpdates(from: Date()) { pedometerData, error in }
 **.startUpdates** is an instance method of the CMPedometer class which tells the pedometer object to start reporting data. **from:** is used to specify a date from which to start reporting data. This can be in the past to report historical walking data, but we'll be using **Date()** to collect walking data from the moment the Start button is pressed. Lastly, **{ pedometerData, error in...}** is a closure that will be executed when the pedometer provides new data or encounters an error during the update process:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/a3051375-1b66-45cc-9eac-5a1db6bbeb98)
 
-Next, we'll add the following code:
+Next, we'll add the following code within **.startUpdates**:
 ```
 if let distanceData = pedometerData?.distance?.doubleValue {
     self.endingLengthDistance = distanceData
@@ -64,3 +64,15 @@ if let distanceData = pedometerData?.distance?.doubleValue {
 ```
 This conditional statement unwraps the optional **distance** property from the object **pedometerData**. Other properties can be accessed like the number of steps taken since updates began, but we only require the "distance" property for our purposes. The class variable **endingLengthDistance** is continuously updated with this distance data. Note, this distance is given in "meters" by default:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/6a933725-2000-4681-8d52-247a9dd9483c)
+  
+Next, go ahead and copy the following code into the **stopMeasurement** action function
+```
+self.pedometer.stopUpdates()
+var endingDistance: Double
+endingDistance = round(100 * self.endingLengthDistance) / 100
+self.lengthOutputLabel.text = String(endingDistance) + " meters"
+```
+**self.pedometer.stopUpdates()** does exactly as it says and haults the reporting of walking data. This is called so that the most recent value before Stop was pressed is stored within **self.endingLengthDistance**:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/e4baa51e-e71d-402b-8620-9a893c788ad1)
+  
+It's now time to build the app and test the pedometer! The simulator included with Xcode is not able to report motion data. Thus, be sure to change the target build location to an iPhone connected to your iMac device.
