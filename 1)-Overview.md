@@ -14,12 +14,12 @@ The demonstration app utilizing Core Motion in this tutorial will be referred to
 The ideal use-case for such an app is for someone who needs room measurements for things like the amount of paint needed for a wall or the amount of carpet needed to cover the floor. Those looking to renovate or those who have recently moved in or out of their home will find this app useful. An iPhone is more common than a tape measurer!  
 
 A user opening RoomMeasure is presented with the main measurement screen. The segment UI object allows the user to switch between measuring a room’s length, width, and height:  
-PLACE SCREENSHOT HERE  
-With “Length” selected and upon pressing “Start”, the user is greeted with an instructional alert telling them to place their phone in their pocket and horizontal measurement beings:  
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/16cd752e-4a08-45be-87bc-fb31cf0ae157)
+With “Length” selected and upon pressing “Start”, the user is greeted with an instructional alert telling them to place their phone in their pocket and horizontal measurement beings:  
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/485a9934-4f91-4c66-a3e4-2ca95e6428a0)
 The user places their phone in their pocket and walks the length of a room in their home. The app uses accelerometer data abstracted as pedometer data and converts that into a distance in meters. The user then retrieves their phone from their pocket and presses “Stop”, measurement ends, and the calculated distance is presented on the screen:  
-PLACE SCREENSHOT HERE  
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/90ae543c-48a4-4ea4-8c40-55162209a9f6)
 There is a helpful cube UI element with proximal labels that give visual feedback to the user. As length is collected, the length measurement is displayed along the bottom of the cube. This is repeated for width and height:  
-PLACE SCREENSHOT HERE  
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/feb52c83-09fa-46a1-8a91-a168cd902903)
 The user can also access a “Choose Units” screen where the units can be switched from meters to feet:  
-PLACE SCREENSHOT HERE  
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/8a61e6d8-8067-4f0f-9834-2befd031be04)  
