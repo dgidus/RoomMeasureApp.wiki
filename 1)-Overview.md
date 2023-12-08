@@ -1,11 +1,15 @@
-This tutorial explores features of the iOS Core Motion framework through a simple demonstration app.   
+This tutorial explores features of the iOS Core Motion framework through a simple demonstration app.  
+   
 The Core Motion framework is a set of tools provided by Apple that allows developers to access the motion-related data found on various hardware sensors in an iOS device. This includes data such as:  
 •	Acceleration from the Accelerometer
 •	Relative rotation and angular velocity from the Gyroscope
 •	Altitude and pressure from the Altimeter
 •	Pedometer data abstracted from a combination of sensors
-It’s possible to get both “raw” sensor data (data exactly as it’s registered by a hardware sensor, and “abstracted” sensor data (data filtered and cleaned by some process Apple has created). For example, the accelerometer provides raw acceleration data which includes acceleration due to gravity. Since most use-cases require just the acceleration due to the user moving their phone, there is a cleaned version where – by some process or algorithm hidden from a developer using Core Motion – gravity has been filtered out. Utilizing motion data is no longer a gimmick reserved for apps that allow a user to tip and pour a virtual beer. Today, motion data enables state-of-the-art games, allows anyone to learn more about their physical health, and streamlines user experience.  
+  
+It’s possible to get both “raw” sensor data (data exactly as it’s registered by a hardware sensor, and “abstracted” sensor data (data filtered and cleaned by some process Apple has created). For example, the accelerometer provides raw acceleration data which includes acceleration due to gravity. Since most use-cases require just the acceleration due to the user moving their phone, there is a cleaned version where – by some process or algorithm hidden from a developer using Core Motion – gravity has been filtered out. Utilizing motion data is no longer a gimmick reserved for apps that allow a user to tip and pour a virtual beer. Today, motion data enables state-of-the-art games, allows anyone to learn more about their physical health, and streamlines user experience. 
+   
 The demonstration app utilizing Core Motion in this tutorial will be referred to as the “RoomMeasure” app. The RoomMeasure app utilizes the accelerometer and altimeter on an iPhone to calculate horizontal and vertical distances. More specifically, the RoomMeasure app allows a user to walk the perimeter of a room in their home to measure the room’s length and width. Further, the height of the walls in the room can be measured by having the user lift their phone from the floor to the ceiling.   
+  
 The ideal use-case for such an app is for someone who needs room measurements for things like the amount of paint needed for a wall or the amount of carpet needed to cover the floor. Those looking to renovate or those who have recently moved in or out of their home will find this app useful. An iPhone is more common than a tape measurer!  
 
 A user opening RoomMeasure is presented with the main measurement screen. The segment UI object allows the user to switch between measuring a room’s length, width, and height:  
