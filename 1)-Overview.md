@@ -1,6 +1,7 @@
 This tutorial explores features of the iOS Core Motion framework through a simple demonstration app.  
    
-The Core Motion framework is a set of tools provided by Apple that allows developers to access the motion-related data found on various hardware sensors in an iOS device. This includes data such as:  
+The Core Motion framework is a set of tools provided by Apple that allows developers to access the motion-related data found on various hardware sensors in an iOS device. This includes data such as: 
+   
 •	Acceleration from the Accelerometer  
 •	Relative rotation and angular velocity from the Gyroscope  
 •	Altitude and pressure from the Altimeter  
