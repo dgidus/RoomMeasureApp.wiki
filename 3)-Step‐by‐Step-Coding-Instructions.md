@@ -59,6 +59,6 @@ pedometer.startUpdates(from: Date()) { pedometerData, error in }
 Next, we'll add the following code:
 ```
 if let distanceData = pedometerData?.distance?.doubleValue {
-                    self.endingLengthDistance = distanceData
-                }
+    self.endingLengthDistance = distanceData
+}
 ```
