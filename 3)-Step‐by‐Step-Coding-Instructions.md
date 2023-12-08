@@ -106,7 +106,8 @@ Click on the cell titled "Developer App":
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/71d940c8-187e-4acb-9636-b1fdd045b98e)
   
 Make sure the "RoomMeasure" app is verified. If it's not, click "Verify" to add it as a verified app. **Without these steps, neither the pedometer data can be accessed nor will the app launch.**
-
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/87ac024d-e7d4-4582-9d14-67aa44829175)
+  
 Now, build the app to your device and it will automatically launch once installed. On the very first launch, there will be an alert similar to the following where you will give consent to the use of your motion data:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/005fa08f-a0e8-4d79-99df-efcc5b8defa5)
   
@@ -137,7 +138,36 @@ Now switch to the ViewController.swift file in the file navigator pane and add t
   
 Find the **startMeasurement** action function and create a switch statement with 3 cases for each of the 3 distances we're measuring. You can insert the following code to accomplish this:
 ```
-
+switch dimSegment.selectedSegmentIndex {
+        case 0:
+            
+            self.endingLengthDistance = 0.0
+            pedometer.startUpdates(from: Date()) { pedometerData, error in
+                if let distanceData = pedometerData?.distance?.doubleValue {
+                    self.endingLengthDistance = distanceData
+                }
+            }
+        case 1:
+            
+            self.endingWidthDistance = 0.0
+            pedometer.startUpdates(from: Date()) { pedometerData, error in
+                if let distanceData = pedometerData?.distance?.doubleValue {
+                    self.endingWidthDistance = distanceData
+                }
+            }
+        case 2:
+       
+            self.endingHeightDistance = 0.0
+            altimeter.startRelativeAltitudeUpdates(to: OperationQueue.main) { (data, error) in
+                if let altimeterData = data?.relativeAltitude.doubleValue {
+                    self.endingHeightDistance = altimeterData
+                }
+            }
+            
+        default:
+            break
+        }
+    }
 ```
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9a8843b6-ca8c-419c-936b-d768eabadd80)
 
