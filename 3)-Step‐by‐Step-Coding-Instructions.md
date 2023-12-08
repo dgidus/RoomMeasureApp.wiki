@@ -75,7 +75,7 @@ self.lengthOutputLabel.text = String(endingDistance) + " meters"
 **self.pedometer.stopUpdates()** does exactly as it says and haults the reporting of walking data. This is called so that the most recent value before Stop was pressed is stored within **self.endingLengthDistance**:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/e4baa51e-e71d-402b-8620-9a893c788ad1)
 
-# Performing the First Test
+# Step 4: Performing the First Test
 It's now time to build the app and test the pedometer!. The simulator included with Xcode is not able to report motion data. Be sure to follow these next steps carefully to ensure you are able to deploy to a physical iPhone device.  
   
   
@@ -119,7 +119,7 @@ You can now test the app! Begin by pressing Start, placing your iPhone device in
 
 With some fairly simple code we were able to utilize the pedometer data. This prevents us from having to create our own algorithms or processes for converting sensor data into discrete steps. Now, let's improve the app by allowing the user to discern between and collect a length distance, a width distance, and a height distance.
 
-# Step 3: Using CMAltimeter and Improving the App
+# Step 5: Using CMAltimeter and Improving the App
 
 We'll begin by reworking our current UI. Introduce a Segmented Control UI object to the View. Increase the number of Segments in the attribute panel to 3 and label segments 0, 1, and 2 "Length", "Width", and "Height" respectively:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f9a24fe0-cfcf-4b08-a2bf-4ef99f91787e)
@@ -244,7 +244,7 @@ We're now able to measure both length and width of a room using the pedometer da
 To measure a room's height, select the "Height" segment. Place your iPhone device flat on the floor and press Start. Raise your iPhone device to the ceiling of you room (perhaps stand on a stable chair) and hold it flat against the ceiling for a couple seconds. Press Stop with the phone still raised to the ceiling. We are now able to collect all three dimensions and effectively allow the user to calculate the surface area of the floor or walls or simply collect the raw distances to be used however they need:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f84ed8f6-741c-4b05-ba93-da1222645e96)
   
-# Step 4: Changing Displayed Units
+# Step 6: Changing Displayed Units
 Now we'll improve the functionality of the app before calling this demo complete. We will add a second screen which will allow us to change the units of the measurements from meters to feet.
   
 Go ahead and add a new "View Controller" UI object to your storyboard, as well as a "Navigation Controller" object.
@@ -382,7 +382,7 @@ After building and running the app, a user can now press "Choose Units" to navig
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0cc4b3b7-854b-422f-89dc-479f74526044)
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9be24cc1-aa31-484a-b6c7-c4061ee146be)
 
-# Step 5: Create a "model" Room and Final Touches
+# Step 7: Create a "model" Room and Final Touches
 
 The final major improvement to the RoomMeasure app will be a cube icon which represents a user's room. The collected measurements will be displayed next to the cube to give visual feedback to the user.
 
@@ -442,7 +442,7 @@ let alertStart = UIAlertController(title: "", message: "Lift phone to desired he
 And your ViewController.swift file's **startMeasurement** function should look similar to:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/7bc7326f-1534-4c23-91c9-22bf10a999f6)
   
-# Step 6: The Completed RoomMeasure Demo App
+# Step 8: The Completed RoomMeasure Demo App
 
 Run and build your app to your iPhone device and start collecting measurements! Your app should now look similar to:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f7e69406-72f8-4566-b2e3-991d1ee90e97)
