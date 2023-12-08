@@ -13,3 +13,5 @@ Using extracted pedometer data was the most accurate use of the CoreMotion frame
 Other avenues a developer could pursue is the CoreLocation framework and CLLocationManager class. Perhaps this framework could be used to verify the accuracy of the pedometer data collected. It cannot, however, be used to measure vertical distances.
   
 The CoreMotion framework allows a developer to utilize incredibly useful sensor information that are constantly measuring complex physical phenomena. Acceleration, barometric pressure, angular velocity, relative rotation, and more are always available!
+
+Find the complete source code: [here](https://github.com/dgidus/RoomMeasureApp)
