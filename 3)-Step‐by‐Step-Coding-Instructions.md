@@ -24,3 +24,17 @@ Drag a label and two buttons to the sole View. Change the label's text to unique
 Be sure to add appropriate constraints as UI elements are added to the storyboard. The constraints used for this app will be provided in the accompanying screenshots:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/a97a4988-2932-440d-bcbd-4c26c5c72b46)
   
+# Step 3: Connect Outlets and Implement Core Motion in ViewController Swift file
+
+Be sure to connect the label and buttons that were added to the storyboard as outlets within the ViewController Swift file:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/49316dbb-1efa-4eea-abd5-61e72325ce07)
+  
+Further, connect the start and stop buttons as actions within the ViewController Swift file. These will be used to notify our code that measurement has started and stopped:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/8cd711eb-15cb-4e8c-9a29-6e44c772ba74)
+  
+Your ViewController.swift file should now look like:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/1c128498-48fd-4e15-b120-bc31839b9842)
+  
+Now it's time to implement the CoreMotion framework! This is as simple as adding "import CoreMotion" to the top of ViewController.swift. With the import statement added, classes like "CMPedometer" are now available. Go ahead and create a pedometer object which will be used later to extract distance walked:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/a1cf1bd2-f2a6-44b7-a8bc-444ca60fd6b9)
+  
