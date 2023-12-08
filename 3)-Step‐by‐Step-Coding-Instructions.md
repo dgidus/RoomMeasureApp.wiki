@@ -376,3 +376,78 @@ override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
     }
 ```
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/3e0192d2-d15f-4519-a5d4-a051ebae7925)
+
+After building and running the app, a user can now press "Choose Units" to navigate to our new screen. If the "Meters" label is tapped, the picker shows and "Feet" can be selected. Pressing "Save" returns the user to the main measurement screen where any currently displayed measurements are updated to the new units:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/ecbcdedd-ad6c-433a-a48b-86886d6d6d92)
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0cc4b3b7-854b-422f-89dc-479f74526044)
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9be24cc1-aa31-484a-b6c7-c4061ee146be)
+
+# Step 5: Create a "model" Room and Final Touches
+
+The final major improvement to the RoomMeasure app will be a cube icon which represents a user's room. The collected measurements will be displayed next to the cube to give visual feedback to the user.
+
+Return to the storyboard and search within the Symbols library for "cube":
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/09de2d6e-f1f2-496c-b067-23a82170eb30)
+  
+Drag it to the main measurement screen and add these recommended constraints:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0cbd8ed8-b03a-45cb-bffa-e46d20ad3c21)
+  
+Create 3 new labels and add them to the measurement screen. The following constraints are recommended but may need adjustment if the text ends up colliding with the cube. As you constrain each label to the cube, be sure to change the displayed text of each label to "length", "width", and "height" to keep track. These labels will soon be rotated programmatically and we will need to discern between them:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/b82c6f23-cbc3-4173-b2c0-736e3c5d546a)
+  
+Add the 3 labels as outlets to the ViewController.swift file:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/74e03aa9-a963-47e7-939f-cdd0eae8da44)
+
+Add the following code to the ViewController.swift's **viewDidLoad()** function:
+```
+self.lengthCubeLabel.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 6)
+
+self.widthCubeLabel.transform = CGAffineTransform(rotationAngle: CGFloat.pi / -6)
+        
+self.heightCubeLabel.transform = CGAffineTransform(rotationAngle: CGFloat.pi / -2)
+```
+This will align the labels to the angles of the cube and visually identify each measurement with a different side-length of the cube:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/d202d5d0-3194-460e-ba27-790119b36c10)
+  
+Lastly, in order to update these labels as measurements are collected (or units are changed), add each line of code to each respective switch case BOTH in the **stopMeasurement** action function AND the **unitsChanged** delegate function:
+```
+self.lengthCubeLabel.text = String(endingLengthDistance)
+self.widthCubeLabel.text = String(endingWidthDistance)
+self.heightCubeLabel.text = String(endingHeight)
+```
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/bca26510-b8eb-4aeb-99e8-910fb057263e)
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/545de0b2-58b9-4b63-a533-1eb4d3f62c04)
+
+
+One optional addition is the use of alerts to present the user with instructions. The following code can be placed inside each case of the switch statement within the **startMeasurement** action function:
+```
+let alertStart = UIAlertController(title: "", message: "Put phone in pocket and begin walking", preferredStyle: .alert)
+            self.present(alertStart, animated: true, completion: nil)
+            Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false, block: {_ in
+                alertStart.dismiss(animated: true, completion: nil)
+            })
+
+let alertStart = UIAlertController(title: "", message: "Put phone in pocket and begin walking", preferredStyle: .alert)
+            self.present(alertStart, animated: true, completion: nil)
+            Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false, block: {_ in
+                alertStart.dismiss(animated: true, completion: nil)
+            })
+
+let alertStart = UIAlertController(title: "", message: "Lift phone to desired height", preferredStyle: .alert)
+            self.present(alertStart, animated: true, completion: nil)
+            Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false, block: {_ in
+                alertStart.dismiss(animated: true, completion: nil)
+            })
+```
+And your ViewController.swift file's **startMeasurement** function should look similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/7bc7326f-1534-4c23-91c9-22bf10a999f6)
+  
+# Step 6: The Final Build
+
+Run and build your app to your iPhone device and start collecting measurements! Your app should now look similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f7e69406-72f8-4566-b2e3-991d1ee90e97)
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/c189a157-23f1-4ebe-8b26-1a997139c14c)
+
+Feel free to add your own touches like custom colors!
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/0085207f-0463-4002-904c-7c0b5494a997)
+
