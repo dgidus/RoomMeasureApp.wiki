@@ -65,7 +65,7 @@ if let distanceData = pedometerData?.distance?.doubleValue {
 This conditional statement unwraps the optional **distance** property from the object **pedometerData**. Other properties can be accessed like the number of steps taken since updates began, but we only require the "distance" property for our purposes. The class variable **endingLengthDistance** is continuously updated with this distance data. Note, this distance is given in "meters" by default:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/6a933725-2000-4681-8d52-247a9dd9483c)
   
-Next, go ahead and copy the following code into the **stopMeasurement** action function
+Next, go ahead and copy the following code into the **stopMeasurement** action function. Notice that we are rounding the distances to two decimal places in order to reduce the mess of a raw value shown on the screen.
 ```
 self.pedometer.stopUpdates()
 var endingDistance: Double
@@ -172,3 +172,50 @@ switch dimSegment.selectedSegmentIndex {
 The code for measuring "Width" is essentially duplicated from the code that measures "Length":
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/9a8843b6-ca8c-419c-936b-d768eabadd80)
   
+Notice that we still lack code for the third case which represents the height of the room we want to measure. This is where we introduce another facet of the CoreMotion framework, CMAltimeter. CMAltimeter is similar to CMPedometer in that it's a class within the CoreMotion framework that allows for the collection of sensor data. This time it's altitude data from the altimeter:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/32bd895c-d61e-426b-bcd4-e764d5e06ed7)
+
+Now, add the following code to the third switch case within the **startMeasurement** action function to enable the collection of altimeter data
+```
+self.endingHeightDistance = 0.0
+            altimeter.startRelativeAltitudeUpdates(to: OperationQueue.main) { (data, error) in
+                if let altimeterData = data?.relativeAltitude.doubleValue {
+                    self.endingHeightDistance = altimeterData
+                    print(self.endingHeightDistance)
+                }
+            }
+```
+The line ```print(self.endingHeightDistance)``` can be used to observe the active reporting of altimeter data within the Xcode console. Notice the code ```altimeter.startRelativeAltitudeUpdates(to: OperationQueue.main) { (data, error) in...}```. Similar to ```pedometer.startUpdates```, this tells the sensor to begin reporting altitude data and to store that data within the **data** variable. The updates are routed through the main operation queue, which is typically used for updating the user interface. **self.endingHeightDistance** is continuously updated with the most current relative altitude. "Relative altitude" is a measure of the relative change in altitude since data reporting began. This contrasts against "Absolute altitude" which is a measure of the altitude in relation to sea-level:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/18a3011e-a014-4333-86bd-2bf80a7cd1b9)
+  
+Now, in the **stopMeasurement** action function, complete the other switch cases using the following code
+```
+case 1:
+            pedometer.stopUpdates()
+            
+            var endingWidthDistance: Double
+            if self.distanceUnitsString == "Meters" {
+                endingWidthDistance = round(100 * self.endingWidthDistance) / 100
+            } else {
+                endingWidthDistance = round(100 * self.endingWidthDistance * 3.28084) / 100
+            }
+            self.widthOutputLabel.text = String(endingWidthDistance) + " " + self.distanceUnitsString.lowercased()
+            self.widthCubeLabel.text = String(endingWidthDistance)
+            
+        case 2:
+            altimeter.stopRelativeAltitudeUpdates()
+            
+            var endingHeight: Double
+            if self.distanceUnitsString == "Meters" {
+                endingHeight = round(100 * self.endingHeightDistance) / 100
+            } else {
+                endingHeight = round(100 * self.endingHeightDistance * 3.28084) / 100
+            }
+            self.heightOutputLabel.text = String(endingHeight) + " " + self.distanceUnitsString.lowercased()
+            self.heightCubeLabel.text = String(endingHeight)
+```
+Similar to **pedometer.stopUpdates**, we again need to call **altimeter.stopRelativeAltitudeUpdates** so that our class variable **self.endingHeightDistance** has the most recent relative altitude reported. Relative altitude is also given in meters by default and is rounded to reduce the messiness of the output:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/bcafbc93-809c-4de9-b2a8-cdbe1e7047ed)
+  
+# Step 4: Changing Displayed Units
+Although we could test the app again in its current form, we're are instead going to improve some of its functionality first.
