@@ -16,7 +16,7 @@ The ideal use-case for such an app is for someone who needs room measurements fo
 A user opening RoomMeasure is presented with the main measurement screen. The segment UI object allows the user to switch between measuring a room’s length, width, and height:  
 PLACE SCREENSHOT HERE  
 With “Length” selected and upon pressing “Start”, the user is greeted with an instructional alert telling them to place their phone in their pocket and horizontal measurement beings:  
-PLACE SCREENSHOT HERE  
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/16cd752e-4a08-45be-87bc-fb31cf0ae157)
 The user places their phone in their pocket and walks the length of a room in their home. The app uses accelerometer data abstracted as pedometer data and converts that into a distance in meters. The user then retrieves their phone from their pocket and presses “Stop”, measurement ends, and the calculated distance is presented on the screen:  
 PLACE SCREENSHOT HERE  
 There is a helpful cube UI element with proximal labels that give visual feedback to the user. As length is collected, the length measurement is displayed along the bottom of the cube. This is repeated for width and height:  
