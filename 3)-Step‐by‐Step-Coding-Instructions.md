@@ -57,3 +57,4 @@ pedometer.startUpdates(from: Date()) { pedometerData, error in }
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/a3051375-1b66-45cc-9eac-5a1db6bbeb98)
 
 Next, we'll add the following code:
+```
