@@ -271,5 +271,108 @@ After the segue has been attached, a navigation bar button will be added to the 
 Introduce two labels to the empty View Controller and change their displayed text to "Choose Units" and "Meters" respectively. Embed them in a horizontal stack view:
 ![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/7a893505-6e43-4535-8d75-a574645b88e1)
   
-Next, introduce a picker UI object. Again, be sure to add constraints
+Next, introduce a picker UI object. Again, be sure to add constraints where appropriate and to avoid UI conflicts. This picker will contain the list of units that can be selected from:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/4c2c3038-5854-44df-812c-32fb0f1ab457)
+  
+Create a new project file. Make it a Cocoa Touch Class and name it "ChangeUnitsViewController". Make sure it is a subclass of UIViewController:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/a1b369df-06ec-4874-89ce-e3997f35dd6c)
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/28e9a855-a276-4378-8e5a-68654974f43b)
+  
+In the storyboard, be sure to change the Class of the view controller with the unit picker to this new "ChangeUnitsViewController" in the attributes panel:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/48974ffa-c504-48f9-a08e-dd629df065be)
+  
+Open ChangeUnitsViewController.swift in the file navigator panel and create outlets for the "Save" button, the "Meters" label, and the picker. Create an action function for the "Save" button. This will be used later to return to the measurement screen with our new units:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/69cb7878-909e-4c00-9e74-059066914f4c)
+  
+Since we introduced a picker we have to define its DataSource and Delegate functions. Use the following code and place it at the bottom of your ChangeUnitsViewController.swift file outside of the class definition:
+```
+extension ChangeUnitsViewController : UIPickerViewDataSource, UIPickerViewDelegate {
+    
+    func numberOfComponents(in: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        return self.pickerDistData.count
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return self.pickerDistData[row]
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        selectionDist = self.pickerDistData[row]
+        distanceUnitsLabel.text = self.pickerDistData[row]
+    }
+}
+```
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/305a9f2b-c2de-41ea-a443-8e61038488bc)
+  
+Declare a function for the delegate that will be defined later in the ViewController.swift main measurement file. Also, add the following class variables to ChangeUnitsViewController.swift
+```
+var pickerDistData: [String] = [String]()
+    let dataForDistPicker = ["Meters", "Feet"]
+    var selectionDist: String = "Meters"
+    var delegate: ChangeUnitsViewControllerDelegate?
+```
 
+And lastly add the following code to the action function we created earlier for the save button:
+```
+if let d = self.delegate {
+            d.unitsChanged(distanceUnits: selectionDist)
+        }
+        navigationController?.popViewController(animated: true)
+```
+Your code should now look similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/8ec69408-a702-4cd8-870e-6ef196589f50)
+  
+Add the following code to **viewDidLoad()**. This code will set the picker delegate, picker data source, enable selection of units in the picker. There are other helpful things in this code like tap gestures to allow the user to present the picker once the "Meters" label is tapped or hide the picker once a selection is made:
+```
+self.pickerDistData = dataForDistPicker
+        self.pickerDist.delegate = self
+        self.pickerDist.dataSource = self
+        
+        if let index = self.pickerDistData.firstIndex(of: self.selectionDist) {
+            self.pickerDist.selectRow(index, inComponent: 0, animated: true)
+        } else {
+            self.pickerDist.selectRow(0, inComponent: 0, animated:true)
+        }
+        
+        self.pickerDist.isHidden = true
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(distanceUnitsLabelTapped))
+        self.distanceUnitsLabel.addGestureRecognizer(tapGesture)
+        
+        self.distanceUnitsLabel.isUserInteractionEnabled = true
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(ChangeUnitsViewController.dismissPicker))
+        
+        view.addGestureRecognizer(tap)
+        
+        distanceUnitsLabel.text = self.selectionDist
+```
+Add the following code just outside of **viewDidLoad()** to enable the tap gestures that show and hide the picker:
+```
+@objc func dismissPicker() {
+        self.pickerDist.isHidden = true
+    }
+    
+    @objc func distanceUnitsLabelTapped() {
+        self.pickerDist.isHidden = false
+    }
+```
+Your ChangeUnitsViewController.swift file should now look similar to:
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/f0dc2b02-6d96-4acd-874c-b0349833efde)
+   
+Finally, return to ViewController.swift and copy and paste the following code anywhere within the class. This allows the "Meters" or "Feet" string to be passed between the two views via a delegate:
+```
+override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "changeUnitsSegue" {
+            if let dest = segue.destination as? ChangeUnitsViewController {
+                dest.delegate = self
+                dest.selectionDist = self.distanceUnitsString
+            }
+        }
+    }
+```
+![image](https://github.com/dgidus/RoomMeasureApp/assets/89928300/3e0192d2-d15f-4519-a5d4-a051ebae7925)
